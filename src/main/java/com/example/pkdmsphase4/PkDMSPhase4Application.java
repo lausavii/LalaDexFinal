@@ -8,9 +8,30 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.util.Scanner;
 
+/**
+ * Entry point for the PkDMS Phase 4 Spring Boot application.
+ * <p>
+ * This class prompts the user for MySQL database credentials at runtime,
+ * dynamically configures the Spring DataSource properties, validates the
+ * database connection, and then launches the Spring Boot application.
+ * <p>
+ * The application uses command-line input instead of hardcoded configuration
+ * to support flexible database setup during development or testing.
+ */
 @SpringBootApplication
 public class PkDMSPhase4Application {
 
+    /**
+     * Main method that initializes the application. It performs the following steps:
+     * <ol>
+     *     <li>Prompts the user for MySQL database name, username, and password.</li>
+     *     <li>Constructs a JDBC URL and sets Spring DataSource properties dynamically.</li>
+     *     <li>Tests the database connection before launching the Spring Boot context.</li>
+     *     <li>Starts the PkDMS Phase 4 application if the connection is successful.</li>
+     * </ol>
+     *
+     * @param args standard command-line arguments
+     */
     public static void main(String[] args) {
 
         Scanner scanner = new Scanner(System.in);
